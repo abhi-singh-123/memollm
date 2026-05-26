@@ -138,7 +138,7 @@ def run_ragcache(questions: list[str], l2_enabled: bool = True,
     """Run questions through RagCache with mock LLM backend."""
     from openai import OpenAI
     from unittest.mock import MagicMock, patch
-    from llm_cache import wrap, CacheConfig
+    from cachellm import wrap, CacheConfig
 
     config = CacheConfig(
         backend="memory",

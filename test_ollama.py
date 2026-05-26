@@ -1,5 +1,5 @@
 from openai import OpenAI
-from llm_cache import wrap, CacheConfig
+from cachellm import wrap, CacheConfig
 
 config = CacheConfig(
     backend="memory",

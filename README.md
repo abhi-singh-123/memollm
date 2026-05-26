@@ -1,14 +1,14 @@
-# LLM-Cache
+# CacheLLM
 
 **Cut your LLM API bill by 40–70% with one line of code.**
 
-[![PyPI](https://img.shields.io/pypi/v/llm-cache)](https://pypi.org/project/llm-cache/)
-[![Downloads](https://img.shields.io/pypi/dm/llm-cache)](https://pypi.org/project/llm-cache/)
-[![Tests](https://github.com/abhi-singh-123/llm-cache/actions/workflows/ci.yml/badge.svg)](https://github.com/abhi-singh-123/llm-cache/actions)
+[![PyPI](https://img.shields.io/pypi/v/cachellm)](https://pypi.org/project/cachellm/)
+[![Downloads](https://img.shields.io/pypi/dm/cachellm)](https://pypi.org/project/cachellm/)
+[![Tests](https://github.com/abhi-singh-123/cachellm/actions/workflows/ci.yml/badge.svg)](https://github.com/abhi-singh-123/cachellm/actions)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![arXiv](https://img.shields.io/badge/arXiv-coming%20soon-red)](#citation)
 
-LLM-Cache wraps your existing OpenAI or Anthropic client with a 3-level cache. One line to add, zero infrastructure required, works with every model.
+CacheLLM wraps your existing OpenAI or Anthropic client with a 3-level cache. One line to add, zero infrastructure required, works with every model.
 
 ```python
 # Before
@@ -16,7 +16,7 @@ from openai import OpenAI
 client = OpenAI()
 
 # After — literally one line change
-from llm_cache import wrap
+from cachellm import wrap
 client = wrap(OpenAI())
 
 # Your code stays exactly the same
@@ -29,11 +29,11 @@ print(response.choices[0].message.content)  # works identically
 
 ---
 
-## Why LLM-Cache?
+## Why CacheLLM?
 
 Most LLM apps repeat the same or very similar prompts constantly — same questions, same system prompts, same RAG context. You pay for every token every time.
 
-LLM-Cache catches three types of repetition:
+CacheLLM catches three types of repetition:
 
 | Level | What it catches | Saving | API call? |
 |-------|----------------|--------|-----------|
@@ -41,22 +41,22 @@ LLM-Cache catches three types of repetition:
 | **L2 Semantic** | Same meaning, different wording | 100% | No |
 | **L3 Prefix** | Same system prompt / context prefix | 25–100% | Yes, but cheaper |
 
-**vs GPTCache:** GPTCache only does L1+L2. LLM-Cache adds L3 — automatic `cache_control` injection for Anthropic and prefix cache detection for OpenAI — and adds acronym expansion before embedding so `"RAG"` and `"retrieval augmented generation"` hit the same cache entry.
+**vs GPTCache:** GPTCache only does L1+L2. CacheLLM adds L3 — automatic `cache_control` injection for Anthropic and prefix cache detection for OpenAI — and adds acronym expansion before embedding so `"RAG"` and `"retrieval augmented generation"` hit the same cache entry.
 
 ---
 
 ## Installation
 
 ```bash
-pip install llm-cache
+pip install cachellm
 ```
 
-No database, no Docker, no configuration. Uses SQLite by default — your cache lives at `~/.llmcache/cache.db`.
+No database, no Docker, no configuration. Uses SQLite by default — your cache lives at `~/.cachellm/cache.db`.
 
 ```bash
-pip install llm-cache[redis]     # Redis backend (multi-process)
-pip install llm-cache[postgres]  # PostgreSQL backend (enterprise)
-pip install llm-cache[all]       # Everything
+pip install cachellm[redis]     # Redis backend (multi-process)
+pip install cachellm[postgres]  # PostgreSQL backend (enterprise)
+pip install cachellm[all]       # Everything
 ```
 
 ---
@@ -67,7 +67,7 @@ pip install llm-cache[all]       # Everything
 
 ```python
 from openai import OpenAI
-from llm_cache import wrap
+from cachellm import wrap
 
 client = wrap(OpenAI())  # OPENAI_API_KEY from environment
 
@@ -94,11 +94,11 @@ response = client.chat.completions.create(
 
 ### Anthropic / Claude
 
-LLM-Cache automatically injects Anthropic's `cache_control` on long system prompts, so the second call pays ~0% for the system prompt tokens.
+CacheLLM automatically injects Anthropic's `cache_control` on long system prompts, so the second call pays ~0% for the system prompt tokens.
 
 ```python
 import anthropic
-from llm_cache import wrap
+from cachellm import wrap
 
 client = wrap(anthropic.Anthropic())  # ANTHROPIC_API_KEY from environment
 
@@ -109,7 +109,7 @@ Always explain your reasoning step by step before providing code.
 [... your long system prompt ...]
 """
 
-# LLM-Cache automatically adds cache_control to the system prompt.
+# CacheLLM automatically adds cache_control to the system prompt.
 # First call: Anthropic caches the system prompt KV states (charged at 25%).
 # All subsequent calls: system prompt tokens are FREE.
 response = client.messages.create(
@@ -137,7 +137,7 @@ response = client.messages.create(
 
 ```python
 from openai import OpenAI
-from llm_cache import wrap
+from cachellm import wrap
 
 # Ollama uses OpenAI-compatible API
 client = wrap(OpenAI(
@@ -155,7 +155,7 @@ print(response.choices[0].message.content)
 ### Configuration
 
 ```python
-from llm_cache import wrap, CacheConfig
+from cachellm import wrap, CacheConfig
 
 config = CacheConfig(
     # L2 semantic cache settings
@@ -166,7 +166,7 @@ config = CacheConfig(
     # Storage backend
     backend="sqlite",             # "memory" | "sqlite" | "redis" | "postgres"
     backend_url=None,             # required for redis/postgres
-    db_path="~/.llmcache/cache.db",
+    db_path="~/.cachellm/cache.db",
 
     # Cache expiry
     default_ttl_seconds=None,     # None = cache forever, 3600 = expire after 1 hour
@@ -224,7 +224,7 @@ Your LLM call
 $ llmcache report --last 7d
 
 ╔══════════════════════════════════════════════════╗
-║         LLM-Cache Report (last 7 days)        ║
+║         CacheLLM Report (last 7 days)        ║
 ╠══════════════════════════════════════════════════╣
 ║  Total requests         1,247                    ║
 ║  ├─ L1 exact hits        312  (25.0%)  <1ms      ║
@@ -269,9 +269,9 @@ llmcache config              # show current settings
 | Backend | Best for | Setup required |
 |---------|----------|----------------|
 | `memory` | Testing, Jupyter notebooks | None — lost on restart |
-| `sqlite` | Single-process apps **(default)** | None — file at `~/.llmcache/cache.db` |
-| `redis` | Multiple workers, shared cache | `pip install llm-cache[redis]` |
-| `postgres` | Production, analytics, auditing | `pip install llm-cache[postgres]` |
+| `sqlite` | Single-process apps **(default)** | None — file at `~/.cachellm/cache.db` |
+| `redis` | Multiple workers, shared cache | `pip install cachellm[redis]` |
+| `postgres` | Production, analytics, auditing | `pip install cachellm[postgres]` |
 
 ---
 
@@ -293,7 +293,7 @@ SQLite uses WAL mode and handles concurrent reads safely. For high-concurrency m
 Yes — wrap the underlying client before passing it in:
 ```python
 from langchain_openai import ChatOpenAI
-from llm_cache import wrap
+from cachellm import wrap
 from openai import OpenAI
 
 cached_openai = wrap(OpenAI())
@@ -317,15 +317,15 @@ Cache failures are silent — the request falls through to the real API. Your ap
 | No cache (baseline) | 0% | 0% | 1.000 |
 | LangChain CacheBackedEmbeddings | 18% | 18% | 1.000 |
 | GPTCache | 31% | 31% | 0.994 |
-| **LLM-Cache (L1 only)** | 25% | 25% | 1.000 |
-| **LLM-Cache (L1+L2)** | **58%** | **58%** | 0.997 |
+| **CacheLLM (L1 only)** | 25% | 25% | 1.000 |
+| **CacheLLM (L1+L2)** | **58%** | **58%** | 0.997 |
 
 ---
 
 ## Architecture
 
 ```
-llm_cache/
+cachellm/
 ├── __init__.py          # public API: wrap(), CacheConfig
 ├── interceptor.py       # transparent proxy — wraps OpenAI/Anthropic clients
 ├── cache.py             # L1 → L2 cache hierarchy
@@ -350,11 +350,11 @@ llm_cache/
 
 ## Citation
 
-If you use LLM-Cache in your research, please cite:
+If you use CacheLLM in your research, please cite:
 
 ```bibtex
 @article{kumar2026llmcache,
-  title={LLM-Cache: A Three-Level Hierarchical Cache for Cost-Efficient LLM Applications},
+  title={CacheLLM: A Three-Level Hierarchical Cache for Cost-Efficient LLM Applications},
   author={Kumar, Abhishek},
   journal={arXiv preprint arXiv:XXXX.XXXXX},
   year={2026}

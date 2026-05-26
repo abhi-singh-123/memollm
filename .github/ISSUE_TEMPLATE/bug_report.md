@@ -11,7 +11,7 @@ A clear description of what went wrong.
 
 ```python
 # Minimal code to reproduce the issue
-from llm_cache import wrap
+from cachellm import wrap
 ```
 
 ## Expected behaviour

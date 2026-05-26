@@ -1,12 +1,12 @@
-# Contributing to SemantiCache
+# Contributing to RagCache
 
-Thank you for your interest in contributing. SemantiCache is a young project and every contribution matters — bug fixes, new features, documentation improvements, and benchmark results are all welcome.
+Thank you for your interest in contributing. RagCache is a young project and every contribution matters — bug fixes, new features, documentation improvements, and benchmark results are all welcome.
 
 ## Quick start
 
 ```bash
-git clone https://github.com/abhi-singh-123/semanticache
-cd semanticache
+git clone https://github.com/abhi-singh-123/ragcache
+cd ragcache
 python -m venv venv && source venv/bin/activate
 pip install -e ".[dev]"
 pytest tests/ -v
@@ -15,7 +15,7 @@ pytest tests/ -v
 ## Project structure
 
 ```
-semanticache/          Core library
+ragcache/          Core library
   interceptor.py       Sync client proxy (wrap)
   async_interceptor.py Async client proxy (async_wrap)
   cache.py             L1/L2 cache hierarchy
@@ -25,7 +25,7 @@ semanticache/          Core library
   config.py            CacheConfig dataclass
   backends/            Storage backends (memory, SQLite, Redis, Postgres)
   cost/                Token accounting + CLI reporter
-  cli/                 semanticache CLI
+  cli/                 ragcache CLI
 tests/                 Unit tests (pytest)
 benchmarks/            Benchmark scripts
 paper/                 Research paper draft
@@ -46,10 +46,10 @@ paper/                 Research paper draft
 Benchmark contributions are especially valuable for the research paper. If you run the benchmark suite on a new dataset or against a new baseline, please open a PR adding your results to `benchmarks/results/`.
 
 ### Adding a new backend
-Implement the `Backend` protocol from `semanticache/backends/__init__.py`. See `memory.py` as the simplest reference implementation.
+Implement the `Backend` protocol from `ragcache/backends/__init__.py`. See `memory.py` as the simplest reference implementation.
 
 ### Adding new models to providers.json
-If a model's pricing is missing or wrong, edit `semanticache/cost/providers.json` and open a PR.
+If a model's pricing is missing or wrong, edit `ragcache/cost/providers.json` and open a PR.
 
 ## Code style
 
@@ -68,7 +68,7 @@ pytest tests/ -v
 pytest tests/test_cache.py -v
 
 # With coverage
-pytest tests/ --cov=semanticache --cov-report=term-missing
+pytest tests/ --cov=ragcache --cov-report=term-missing
 ```
 
 ## Opening a pull request

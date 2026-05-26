@@ -5,11 +5,11 @@ import time
 from functools import partial
 from typing import Any
 
-from semanticache.cache import CacheHierarchy, CacheResult, CacheMiss
-from semanticache.config import CacheConfig
-from semanticache.cost.tracker import CostTracker
-from semanticache.differ import build_l3_hint
-from semanticache.interceptor import (
+from ragcache.cache import CacheHierarchy, CacheResult, CacheMiss
+from ragcache.config import CacheConfig
+from ragcache.cost.tracker import CostTracker
+from ragcache.differ import build_l3_hint
+from ragcache.interceptor import (
     _detect_provider, _response_to_dict, _to_chat_completion,
     _to_anthropic_message, _extract_tokens_openai, _extract_tokens_anthropic,
 )
@@ -174,7 +174,7 @@ class AsyncCachedClient:
 
     Usage:
         from openai import AsyncOpenAI
-        from semanticache import async_wrap
+        from ragcache import async_wrap
 
         client = async_wrap(AsyncOpenAI())
         response = await client.chat.completions.create(...)
@@ -222,11 +222,11 @@ class AsyncCachedClient:
 
 def async_wrap(client: Any, config: CacheConfig | None = None, **kwargs: Any) -> AsyncCachedClient:
     """
-    Wrap an AsyncOpenAI or AsyncAnthropic client with SemantiCache.
+    Wrap an AsyncOpenAI or AsyncAnthropic client with RagCache.
 
     Usage:
         from openai import AsyncOpenAI
-        from semanticache import async_wrap
+        from ragcache import async_wrap
 
         client = async_wrap(AsyncOpenAI())
 

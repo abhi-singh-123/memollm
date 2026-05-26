@@ -1,7 +1,7 @@
 import time
 import pytest
-from semanticache.backends.memory import MemoryBackend
-from semanticache.cost.tracker import CostTracker, estimate_cost
+from ragcache.backends.memory import MemoryBackend
+from ragcache.cost.tracker import CostTracker, estimate_cost
 
 
 def test_estimate_cost_known_model():

@@ -10,9 +10,9 @@ console = Console()
 
 
 def _get_backend():
-    from semanticache.config import CacheConfig
-    from semanticache.backends import build_backend
-    db_path = os.environ.get("SEMANTICACHE_DB", "~/.semanticache/cache.db")
+    from ragcache.config import CacheConfig
+    from ragcache.backends import build_backend
+    db_path = os.environ.get("SEMANTICACHE_DB", "~/.ragcache/cache.db")
     backend_type = os.environ.get("SEMANTICACHE_BACKEND", "sqlite")
     backend_url = os.environ.get("SEMANTICACHE_BACKEND_URL")
     config = CacheConfig(backend=backend_type, backend_url=backend_url, db_path=db_path)
@@ -35,7 +35,7 @@ def _parse_since(last: str | None) -> float | None:
 
 @click.group()
 def cli():
-    """SemantiCache — LLM cost optimizer with 3-level caching."""
+    """RagCache — LLM cost optimizer with 3-level caching."""
 
 
 @cli.command()
@@ -43,8 +43,8 @@ def cli():
 @click.option("--format", "fmt", default="table", type=click.Choice(["table", "json"]))
 def report(last, fmt):
     """Show cache performance and cost savings."""
-    from semanticache.cost.tracker import CostTracker
-    from semanticache.cost.reporter import render_report
+    from ragcache.cost.tracker import CostTracker
+    from ragcache.cost.reporter import render_report
 
     backend = _get_backend()
     tracker = CostTracker(backend)
@@ -52,7 +52,7 @@ def report(last, fmt):
     summary = tracker.summary(since=since)
 
     if summary.total_requests == 0:
-        console.print("[yellow]No requests recorded yet. Start using SemantiCache and run this again.[/yellow]")
+        console.print("[yellow]No requests recorded yet. Start using RagCache and run this again.[/yellow]")
         return
 
     render_report(summary, last=last, fmt=fmt)
@@ -62,7 +62,7 @@ def report(last, fmt):
 @click.option("--last", default=None, help="Time window, e.g. 24h, 7d")
 def stats(last):
     """Quick one-line stats summary."""
-    from semanticache.cost.tracker import CostTracker
+    from ragcache.cost.tracker import CostTracker
 
     backend = _get_backend()
     tracker = CostTracker(backend)
@@ -71,7 +71,7 @@ def stats(last):
 
     hits = s.l1_hits + s.l2_hits + s.l3_hits
     console.print(
-        f"[bold]SemantiCache:[/bold] "
+        f"[bold]RagCache:[/bold] "
         f"{hits}/{s.total_requests} hits ({s.hit_rate*100:.1f}%) · "
         f"{s.tokens_saved:,} tokens saved · "
         f"[green]${s.cost_saved_usd:.4f} saved[/green]"
@@ -89,7 +89,7 @@ def clear():
 
 @cli.command()
 def config():
-    """Show current SemantiCache configuration."""
+    """Show current RagCache configuration."""
     from rich.table import Table
     from rich import box
 
@@ -99,7 +99,7 @@ def config():
     table.add_column("Source")
 
     settings = {
-        "SEMANTICACHE_DB": ("~/.semanticache/cache.db", "SQLite database path"),
+        "SEMANTICACHE_DB": ("~/.ragcache/cache.db", "SQLite database path"),
         "SEMANTICACHE_BACKEND": ("sqlite", "Backend type: memory|sqlite|redis|postgres"),
         "SEMANTICACHE_BACKEND_URL": ("(none)", "Backend connection URL"),
     }
@@ -110,13 +110,13 @@ def config():
         table.add_row(key, val, source)
 
     console.print(table)
-    console.print(f"\n[dim]Docs: https://github.com/abhishek-kumar/semanticache[/dim]")
+    console.print(f"\n[dim]Docs: https://github.com/abhishek-kumar/ragcache[/dim]")
 
 
 @cli.command()
 def patterns():
     """Show top wasteful call patterns and optimization suggestions."""
-    from semanticache.cost.tracker import CostTracker
+    from ragcache.cost.tracker import CostTracker
 
     backend = _get_backend()
     tracker = CostTracker(backend)

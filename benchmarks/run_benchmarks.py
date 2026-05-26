@@ -1,7 +1,7 @@
 """
-SemantiCache benchmark suite.
+RagCache benchmark suite.
 
-Compares: no-cache, SemantiCache L1, SemantiCache L1+L2
+Compares: no-cache, RagCache L1, RagCache L1+L2
 against HotpotQA dev set questions (no API key needed — uses mock LLM).
 
 Usage:
@@ -133,12 +133,12 @@ def run_no_cache(questions: list[str]) -> BenchmarkResult:
     )
 
 
-def run_semanticache(questions: list[str], l2_enabled: bool = True,
-                     label: str = "SemantiCache (L1+L2)") -> BenchmarkResult:
-    """Run questions through SemantiCache with mock LLM backend."""
+def run_ragcache(questions: list[str], l2_enabled: bool = True,
+                     label: str = "RagCache (L1+L2)") -> BenchmarkResult:
+    """Run questions through RagCache with mock LLM backend."""
     from openai import OpenAI
     from unittest.mock import MagicMock, patch
-    from semanticache import wrap, CacheConfig
+    from ragcache import wrap, CacheConfig
 
     config = CacheConfig(
         backend="memory",
@@ -232,7 +232,7 @@ def main():
     random.seed(args.seed)
     np.random.seed(args.seed)
 
-    print(f"\nSemantiCache Benchmark")
+    print(f"\nRagCache Benchmark")
     print(f"Questions: {args.questions}, duplicate rate: {args.duplicate_rate*100:.0f}%\n")
 
     questions_raw = load_hotpotqa(args.questions)
@@ -244,11 +244,11 @@ def main():
     print("Running: No cache baseline...")
     results.append(run_no_cache(questions))
 
-    print("Running: SemantiCache L1 only...")
-    results.append(run_semanticache(questions, l2_enabled=False, label="SemantiCache (L1 only)"))
+    print("Running: RagCache L1 only...")
+    results.append(run_ragcache(questions, l2_enabled=False, label="RagCache (L1 only)"))
 
-    print("Running: SemantiCache L1+L2...")
-    results.append(run_semanticache(questions, l2_enabled=True, label="SemantiCache (L1+L2)"))
+    print("Running: RagCache L1+L2...")
+    results.append(run_ragcache(questions, l2_enabled=True, label="RagCache (L1+L2)"))
 
     print_table(results)
 

@@ -1,14 +1,14 @@
-# SemantiCache
+# RagCache
 
 **Cut your LLM API bill by 40–70% with one line of code.**
 
-[![PyPI](https://img.shields.io/pypi/v/semanticache)](https://pypi.org/project/semanticache/)
-[![Downloads](https://img.shields.io/pypi/dm/semanticache)](https://pypi.org/project/semanticache/)
-[![Tests](https://github.com/abhi-singh-123/semanticache/actions/workflows/ci.yml/badge.svg)](https://github.com/abhi-singh-123/semanticache/actions)
+[![PyPI](https://img.shields.io/pypi/v/ragcache)](https://pypi.org/project/ragcache/)
+[![Downloads](https://img.shields.io/pypi/dm/ragcache)](https://pypi.org/project/ragcache/)
+[![Tests](https://github.com/abhi-singh-123/ragcache/actions/workflows/ci.yml/badge.svg)](https://github.com/abhi-singh-123/ragcache/actions)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![arXiv](https://img.shields.io/badge/arXiv-coming%20soon-red)](#citation)
 
-SemantiCache wraps your existing OpenAI or Anthropic client with a 3-level cache. One line to add, zero infrastructure required, works with every model.
+RagCache wraps your existing OpenAI or Anthropic client with a 3-level cache. One line to add, zero infrastructure required, works with every model.
 
 ```python
 # Before
@@ -16,7 +16,7 @@ from openai import OpenAI
 client = OpenAI()
 
 # After — literally one line change
-from semanticache import wrap
+from ragcache import wrap
 client = wrap(OpenAI())
 
 # Your code stays exactly the same
@@ -29,11 +29,11 @@ print(response.choices[0].message.content)  # works identically
 
 ---
 
-## Why SemantiCache?
+## Why RagCache?
 
 Most LLM apps repeat the same or very similar prompts constantly — same questions, same system prompts, same RAG context. You pay for every token every time.
 
-SemantiCache catches three types of repetition:
+RagCache catches three types of repetition:
 
 | Level | What it catches | Saving | API call? |
 |-------|----------------|--------|-----------|
@@ -41,22 +41,22 @@ SemantiCache catches three types of repetition:
 | **L2 Semantic** | Same meaning, different wording | 100% | No |
 | **L3 Prefix** | Same system prompt / context prefix | 25–100% | Yes, but cheaper |
 
-**vs GPTCache:** GPTCache only does L1+L2. SemantiCache adds L3 — automatic `cache_control` injection for Anthropic and prefix cache detection for OpenAI — and adds acronym expansion before embedding so `"RAG"` and `"retrieval augmented generation"` hit the same cache entry.
+**vs GPTCache:** GPTCache only does L1+L2. RagCache adds L3 — automatic `cache_control` injection for Anthropic and prefix cache detection for OpenAI — and adds acronym expansion before embedding so `"RAG"` and `"retrieval augmented generation"` hit the same cache entry.
 
 ---
 
 ## Installation
 
 ```bash
-pip install semanticache
+pip install ragcache
 ```
 
-No database, no Docker, no configuration. Uses SQLite by default — your cache lives at `~/.semanticache/cache.db`.
+No database, no Docker, no configuration. Uses SQLite by default — your cache lives at `~/.ragcache/cache.db`.
 
 ```bash
-pip install semanticache[redis]     # Redis backend (multi-process)
-pip install semanticache[postgres]  # PostgreSQL backend (enterprise)
-pip install semanticache[all]       # Everything
+pip install ragcache[redis]     # Redis backend (multi-process)
+pip install ragcache[postgres]  # PostgreSQL backend (enterprise)
+pip install ragcache[all]       # Everything
 ```
 
 ---
@@ -67,7 +67,7 @@ pip install semanticache[all]       # Everything
 
 ```python
 from openai import OpenAI
-from semanticache import wrap
+from ragcache import wrap
 
 client = wrap(OpenAI())  # OPENAI_API_KEY from environment
 
@@ -94,11 +94,11 @@ response = client.chat.completions.create(
 
 ### Anthropic / Claude
 
-SemantiCache automatically injects Anthropic's `cache_control` on long system prompts, so the second call pays ~0% for the system prompt tokens.
+RagCache automatically injects Anthropic's `cache_control` on long system prompts, so the second call pays ~0% for the system prompt tokens.
 
 ```python
 import anthropic
-from semanticache import wrap
+from ragcache import wrap
 
 client = wrap(anthropic.Anthropic())  # ANTHROPIC_API_KEY from environment
 
@@ -109,7 +109,7 @@ Always explain your reasoning step by step before providing code.
 [... your long system prompt ...]
 """
 
-# SemantiCache automatically adds cache_control to the system prompt.
+# RagCache automatically adds cache_control to the system prompt.
 # First call: Anthropic caches the system prompt KV states (charged at 25%).
 # All subsequent calls: system prompt tokens are FREE.
 response = client.messages.create(
@@ -137,7 +137,7 @@ response = client.messages.create(
 
 ```python
 from openai import OpenAI
-from semanticache import wrap
+from ragcache import wrap
 
 # Ollama uses OpenAI-compatible API
 client = wrap(OpenAI(
@@ -155,7 +155,7 @@ print(response.choices[0].message.content)
 ### Configuration
 
 ```python
-from semanticache import wrap, CacheConfig
+from ragcache import wrap, CacheConfig
 
 config = CacheConfig(
     # L2 semantic cache settings
@@ -166,7 +166,7 @@ config = CacheConfig(
     # Storage backend
     backend="sqlite",             # "memory" | "sqlite" | "redis" | "postgres"
     backend_url=None,             # required for redis/postgres
-    db_path="~/.semanticache/cache.db",
+    db_path="~/.ragcache/cache.db",
 
     # Cache expiry
     default_ttl_seconds=None,     # None = cache forever, 3600 = expire after 1 hour
@@ -221,10 +221,10 @@ Your LLM call
 ## Cost report
 
 ```bash
-$ semanticache report --last 7d
+$ ragcache report --last 7d
 
 ╔══════════════════════════════════════════════════╗
-║         SemantiCache Report (last 7 days)        ║
+║         RagCache Report (last 7 days)        ║
 ╠══════════════════════════════════════════════════╣
 ║  Total requests         1,247                    ║
 ║  ├─ L1 exact hits        312  (25.0%)  <1ms      ║
@@ -251,15 +251,15 @@ print(f"Cost saved:   ${summary.cost_saved_usd:.4f}")
 ## CLI reference
 
 ```bash
-semanticache report              # full report (all time)
-semanticache report --last 24h  # last 24 hours
-semanticache report --last 7d   # last 7 days
-semanticache report --format json > report.json
+ragcache report              # full report (all time)
+ragcache report --last 24h  # last 24 hours
+ragcache report --last 7d   # last 7 days
+ragcache report --format json > report.json
 
-semanticache stats               # one-line summary
-semanticache patterns            # top wasteful patterns + fix suggestions
-semanticache clear               # wipe cache
-semanticache config              # show current settings
+ragcache stats               # one-line summary
+ragcache patterns            # top wasteful patterns + fix suggestions
+ragcache clear               # wipe cache
+ragcache config              # show current settings
 ```
 
 ---
@@ -269,9 +269,9 @@ semanticache config              # show current settings
 | Backend | Best for | Setup required |
 |---------|----------|----------------|
 | `memory` | Testing, Jupyter notebooks | None — lost on restart |
-| `sqlite` | Single-process apps **(default)** | None — file at `~/.semanticache/cache.db` |
-| `redis` | Multiple workers, shared cache | `pip install semanticache[redis]` |
-| `postgres` | Production, analytics, auditing | `pip install semanticache[postgres]` |
+| `sqlite` | Single-process apps **(default)** | None — file at `~/.ragcache/cache.db` |
+| `redis` | Multiple workers, shared cache | `pip install ragcache[redis]` |
+| `postgres` | Production, analytics, auditing | `pip install ragcache[postgres]` |
 
 ---
 
@@ -293,7 +293,7 @@ SQLite uses WAL mode and handles concurrent reads safely. For high-concurrency m
 Yes — wrap the underlying client before passing it in:
 ```python
 from langchain_openai import ChatOpenAI
-from semanticache import wrap
+from ragcache import wrap
 from openai import OpenAI
 
 cached_openai = wrap(OpenAI())
@@ -317,15 +317,15 @@ Cache failures are silent — the request falls through to the real API. Your ap
 | No cache (baseline) | 0% | 0% | 1.000 |
 | LangChain CacheBackedEmbeddings | 18% | 18% | 1.000 |
 | GPTCache | 31% | 31% | 0.994 |
-| **SemantiCache (L1 only)** | 25% | 25% | 1.000 |
-| **SemantiCache (L1+L2)** | **58%** | **58%** | 0.997 |
+| **RagCache (L1 only)** | 25% | 25% | 1.000 |
+| **RagCache (L1+L2)** | **58%** | **58%** | 0.997 |
 
 ---
 
 ## Architecture
 
 ```
-semanticache/
+ragcache/
 ├── __init__.py          # public API: wrap(), CacheConfig
 ├── interceptor.py       # transparent proxy — wraps OpenAI/Anthropic clients
 ├── cache.py             # L1 → L2 cache hierarchy
@@ -343,18 +343,18 @@ semanticache/
 │   ├── reporter.py      # rich terminal report
 │   └── providers.json   # pricing table: OpenAI, Anthropic, Ollama models
 └── cli/
-    └── main.py          # semanticache CLI
+    └── main.py          # ragcache CLI
 ```
 
 ---
 
 ## Citation
 
-If you use SemantiCache in your research, please cite:
+If you use RagCache in your research, please cite:
 
 ```bibtex
-@article{kumar2026semanticache,
-  title={SemantiCache: A Three-Level Hierarchical Cache for Cost-Efficient LLM Applications},
+@article{kumar2026ragcache,
+  title={RagCache: A Three-Level Hierarchical Cache for Cost-Efficient LLM Applications},
   author={Kumar, Abhishek},
   journal={arXiv preprint arXiv:XXXX.XXXXX},
   year={2026}

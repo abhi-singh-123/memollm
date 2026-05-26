@@ -22,7 +22,7 @@ class CacheConfig:
     # Storage backend
     backend: Literal["memory", "sqlite", "redis", "postgres"] = "sqlite"
     backend_url: str | None = None  # required for redis/postgres
-    db_path: str = "~/.semanticache/cache.db"  # sqlite only
+    db_path: str = "~/.ragcache/cache.db"  # sqlite only
 
     # TTL
     default_ttl_seconds: int | None = None  # None = no expiry

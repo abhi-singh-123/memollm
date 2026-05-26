@@ -61,7 +61,7 @@ def _bytes_to_vec(b: bytes) -> np.ndarray:
 class PostgresBackend:
     """
     PostgreSQL backend for enterprise deployments with analytics support.
-    Requires: pip install semanticache[postgres]
+    Requires: pip install ragcache[postgres]
     """
 
     def __init__(self, url: str) -> None:

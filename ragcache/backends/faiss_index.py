@@ -4,7 +4,7 @@ from __future__ import annotations
 Optional FAISS-backed vector index for fast L2 semantic search.
 Replaces the O(n) numpy scan in memory/sqlite backends.
 
-Install: pip install semanticache[faiss]
+Install: pip install ragcache[faiss]
          pip install faiss-cpu   (CPU only, works everywhere)
          pip install faiss-gpu   (GPU, if available)
 

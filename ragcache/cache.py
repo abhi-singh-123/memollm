@@ -5,10 +5,10 @@ import time
 from dataclasses import dataclass
 from typing import Any, Literal
 
-from semanticache.config import CacheConfig
-from semanticache.differ import build_full_prompt_string, find_longest_common_prefix
-from semanticache.embedder import CachedEmbedder, build_embedder, cosine_similarity
-from semanticache.normalizer import compute_hash, extract_query_text, normalize_request
+from ragcache.config import CacheConfig
+from ragcache.differ import build_full_prompt_string, find_longest_common_prefix
+from ragcache.embedder import CachedEmbedder, build_embedder, cosine_similarity
+from ragcache.normalizer import compute_hash, extract_query_text, normalize_request
 
 
 @dataclass
@@ -38,7 +38,7 @@ class CacheHierarchy:
 
     def __init__(self, config: CacheConfig) -> None:
         self._config = config
-        from semanticache.backends import build_backend
+        from ragcache.backends import build_backend
         self._backend = build_backend(config)
         self._embedder: CachedEmbedder | None = None
         if config.l2_enabled:
@@ -130,7 +130,7 @@ class CacheHierarchy:
 
 
 def _estimate_cost(tokens_in: int, tokens_out: int, model: str, provider: str) -> float:
-    from semanticache.cost.tracker import estimate_cost
+    from ragcache.cost.tracker import estimate_cost
     return estimate_cost(tokens_in, tokens_out, model, provider)
 
 

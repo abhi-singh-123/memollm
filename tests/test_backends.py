@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
-from semanticache.backends.memory import MemoryBackend
-from semanticache.backends.sqlite import SQLiteBackend
+from ragcache.backends.memory import MemoryBackend
+from ragcache.backends.sqlite import SQLiteBackend
 
 
 @pytest.fixture

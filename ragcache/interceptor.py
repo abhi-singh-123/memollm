@@ -3,10 +3,10 @@ from __future__ import annotations
 import time
 from typing import Any
 
-from semanticache.cache import CacheHierarchy, CacheResult, CacheMiss
-from semanticache.config import CacheConfig
-from semanticache.cost.tracker import CostTracker
-from semanticache.differ import build_l3_hint
+from ragcache.cache import CacheHierarchy, CacheResult, CacheMiss
+from ragcache.config import CacheConfig
+from ragcache.cost.tracker import CostTracker
+from ragcache.differ import build_l3_hint
 
 
 class _CompletionsProxy:
@@ -213,11 +213,11 @@ class _ChatProxy:
 
 def wrap(client: Any, config: CacheConfig | None = None, **kwargs: Any) -> CachedClient:
     """
-    Wrap an OpenAI or Anthropic client with SemantiCache.
+    Wrap an OpenAI or Anthropic client with RagCache.
 
     Usage:
         from openai import OpenAI
-        from semanticache import wrap
+        from ragcache import wrap
         client = wrap(OpenAI())
     """
     if config is None:

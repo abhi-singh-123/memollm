@@ -8,7 +8,7 @@ from rich.panel import Panel
 from rich.table import Table
 from rich import box
 
-from semanticache.cost.tracker import CostSummary
+from ragcache.cost.tracker import CostSummary
 
 console = Console()
 
@@ -58,7 +58,7 @@ def render_report(summary: CostSummary, last: str | None = None,
     table.add_column(style="bold cyan", no_wrap=True)
     table.add_column(justify="right")
 
-    table.add_row(f"[bold]SemantiCache Report[/bold] ({period_label})", "")
+    table.add_row(f"[bold]RagCache Report[/bold] ({period_label})", "")
     table.add_row("", "")
     table.add_row("Total requests", str(total))
     table.add_row(

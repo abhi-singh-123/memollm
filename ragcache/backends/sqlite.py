@@ -78,7 +78,7 @@ class SQLiteBackend:
         self._conn.executescript(_SCHEMA)
         self._conn.commit()
         # Optional FAISS index for fast vector search
-        from semanticache.backends.faiss_index import make_faiss_index
+        from ragcache.backends.faiss_index import make_faiss_index
         self._faiss = make_faiss_index(dim=768, db_path=db_path)  # 768-dim = all-mpnet-base-v2
 
     # --- cache entries ---

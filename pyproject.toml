@@ -3,18 +3,17 @@ requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "semanticache"
+name = "ragcache"
 version = "0.1.0"
 description = "3-level LLM cache (exact, semantic, partial) with real-time token cost tracking"
 readme = "README.md"
-license = {text = "MIT"}
+license = "MIT"
 requires-python = ">=3.9"
 authors = [{name = "Kumar Abhishek", email = "kr0abhishek@gmail.com"}]
 keywords = ["llm", "cache", "openai", "anthropic", "rag", "tokens", "cost", "semantic-cache"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
-    "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.9",
     "Programming Language :: Python :: 3.10",
@@ -46,17 +45,17 @@ dev = [
 all = ["redis>=5.0", "psycopg2-binary>=2.9", "openai>=1.0", "faiss-cpu>=1.7"]
 
 [project.scripts]
-semanticache = "semanticache.cli.main:cli"
+ragcache = "ragcache.cli.main:cli"
 
 [project.urls]
-Homepage = "https://github.com/abhi-singh-123/semanticache"
-Repository = "https://github.com/abhi-singh-123/semanticache"
-"Bug Tracker" = "https://github.com/abhi-singh-123/semanticache/issues"
+Homepage = "https://github.com/abhi-singh-123/ragcache"
+Repository = "https://github.com/abhi-singh-123/ragcache"
+"Bug Tracker" = "https://github.com/abhi-singh-123/ragcache/issues"
 Paper = "https://arxiv.org/abs/XXXX.XXXXX"
 
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["semanticache*"]
+include = ["ragcache*"]
 
 [tool.ruff]
 line-length = 100
@@ -64,4 +63,4 @@ target-version = "py39"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "--cov=semanticache --cov-report=term-missing"
+addopts = "--cov=ragcache --cov-report=term-missing"

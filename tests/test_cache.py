@@ -3,8 +3,8 @@ import numpy as np
 import pytest
 from unittest.mock import MagicMock, patch
 
-from ragcache.config import CacheConfig
-from ragcache.cache import CacheHierarchy, CacheResult, CacheMiss
+from llm_cache.config import CacheConfig
+from llm_cache.cache import CacheHierarchy, CacheResult, CacheMiss
 
 
 def _make_hierarchy(l2=True, l3=True, threshold=0.95):
@@ -16,7 +16,7 @@ def _make_hierarchy(l2=True, l3=True, threshold=0.95):
     )
     h = CacheHierarchy.__new__(CacheHierarchy)
     h._config = config
-    from ragcache.backends.memory import MemoryBackend
+    from llm_cache.backends.memory import MemoryBackend
     h._backend = MemoryBackend()
     h._embedder = None
     return h

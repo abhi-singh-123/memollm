@@ -5,7 +5,7 @@ Thank you for your interest in contributing. RagCache is a young project and eve
 ## Quick start
 
 ```bash
-git clone https://github.com/abhi-singh-123/ragcache
+git clone https://github.com/abhi-singh-123/llm-cache
 cd ragcache
 python -m venv venv && source venv/bin/activate
 pip install -e ".[dev]"

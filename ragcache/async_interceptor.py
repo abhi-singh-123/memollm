@@ -174,7 +174,7 @@ class AsyncCachedClient:
 
     Usage:
         from openai import AsyncOpenAI
-        from ragcache import async_wrap
+        from llm_cache import async_wrap
 
         client = async_wrap(AsyncOpenAI())
         response = await client.chat.completions.create(...)
@@ -226,7 +226,7 @@ def async_wrap(client: Any, config: CacheConfig | None = None, **kwargs: Any) ->
 
     Usage:
         from openai import AsyncOpenAI
-        from ragcache import async_wrap
+        from llm_cache import async_wrap
 
         client = async_wrap(AsyncOpenAI())
 

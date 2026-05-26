@@ -17,7 +17,7 @@ def _bytes_to_vec(b: bytes) -> np.ndarray:
 class RedisBackend:
     """
     Redis-backed cache. Supports multi-process / multi-instance deployments.
-    Requires: pip install ragcache[redis]
+    Requires: pip install llm-cache[redis]
     """
 
     def __init__(self, url: str = "redis://localhost:6379") -> None:

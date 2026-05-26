@@ -217,7 +217,7 @@ def wrap(client: Any, config: CacheConfig | None = None, **kwargs: Any) -> Cache
 
     Usage:
         from openai import OpenAI
-        from ragcache import wrap
+        from llm_cache import wrap
         client = wrap(OpenAI())
     """
     if config is None:

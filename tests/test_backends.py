@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
-from ragcache.backends.memory import MemoryBackend
-from ragcache.backends.sqlite import SQLiteBackend
+from llm_cache.backends.memory import MemoryBackend
+from llm_cache.backends.sqlite import SQLiteBackend
 
 
 @pytest.fixture

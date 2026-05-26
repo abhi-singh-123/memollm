@@ -1,5 +1,5 @@
 import pytest
-from ragcache.normalizer import normalize_request, compute_hash, extract_query_text
+from llm_cache.normalizer import normalize_request, compute_hash, extract_query_text
 
 
 def test_identical_requests_same_hash():

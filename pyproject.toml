@@ -3,9 +3,9 @@ requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "ragcache"
+name = "llm-cache"
 version = "0.1.0"
-description = "3-level LLM cache (exact, semantic, partial) with real-time token cost tracking"
+description = "3-level LLM cache (exact, semantic, prefix) with real-time token cost tracking"
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.9"
@@ -45,17 +45,17 @@ dev = [
 all = ["redis>=5.0", "psycopg2-binary>=2.9", "openai>=1.0", "faiss-cpu>=1.7"]
 
 [project.scripts]
-ragcache = "ragcache.cli.main:cli"
+llmcache = "llm_cache.cli.main:cli"
 
 [project.urls]
-Homepage = "https://github.com/abhi-singh-123/ragcache"
-Repository = "https://github.com/abhi-singh-123/ragcache"
-"Bug Tracker" = "https://github.com/abhi-singh-123/ragcache/issues"
+Homepage = "https://github.com/abhi-singh-123/llm-cache"
+Repository = "https://github.com/abhi-singh-123/llm-cache"
+"Bug Tracker" = "https://github.com/abhi-singh-123/llm-cache/issues"
 Paper = "https://arxiv.org/abs/XXXX.XXXXX"
 
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["ragcache*"]
+include = ["llm_cache*"]
 
 [tool.ruff]
 line-length = 100
@@ -63,4 +63,4 @@ target-version = "py39"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "--cov=ragcache --cov-report=term-missing"
+addopts = "--cov=llm_cache --cov-report=term-missing"

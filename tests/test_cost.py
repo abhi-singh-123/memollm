@@ -1,7 +1,7 @@
 import time
 import pytest
-from cachellm.backends.memory import MemoryBackend
-from cachellm.cost.tracker import CostTracker, estimate_cost
+from memollm.backends.memory import MemoryBackend
+from memollm.cost.tracker import CostTracker, estimate_cost
 
 
 def test_estimate_cost_known_model():

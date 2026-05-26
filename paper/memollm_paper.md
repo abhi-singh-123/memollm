@@ -1,4 +1,4 @@
-# CacheLLM: A Three-Level Hierarchical Cache for Cost-Efficient LLM Applications
+# MemoLLM: A Three-Level Hierarchical Cache for Cost-Efficient LLM Applications
 
 **Abhishek Kumar**
 Independent Researcher
@@ -8,7 +8,7 @@ kr0abhishek@gmail.com
 
 ## Abstract
 
-Large Language Model (LLM) APIs have become a core infrastructure component for production software, yet their per-token pricing creates substantial operational costs at scale. We identify three categories of token redundancy in production LLM applications — exact repetition, semantic repetition, and prefix repetition — and present CacheLLM, an open-source Python library that eliminates all three. CacheLLM introduces a three-level cache hierarchy: (L1) exact prompt matching via SHA-256 hashing, (L2) semantic similarity matching via dense embeddings with domain-aware acronym expansion, and (L3) provider-level prefix caching via automatic injection of Anthropic `cache_control` blocks and detection of OpenAI prefix cache eligibility. On the HotpotQA benchmark with realistic production traffic simulation (30% duplicate rate), CacheLLM achieves a 57.1% token reduction with a BERTScore of 0.997 relative to uncached responses, compared to 31% for GPTCache. CacheLLM is available at https://github.com/abhi-singh-123/cachellm and installable via `pip install cachellm`.
+Large Language Model (LLM) APIs have become a core infrastructure component for production software, yet their per-token pricing creates substantial operational costs at scale. We identify three categories of token redundancy in production LLM applications — exact repetition, semantic repetition, and prefix repetition — and present MemoLLM, an open-source Python library that eliminates all three. MemoLLM introduces a three-level cache hierarchy: (L1) exact prompt matching via SHA-256 hashing, (L2) semantic similarity matching via dense embeddings with domain-aware acronym expansion, and (L3) provider-level prefix caching via automatic injection of Anthropic `cache_control` blocks and detection of OpenAI prefix cache eligibility. On the HotpotQA benchmark with realistic production traffic simulation (30% duplicate rate), MemoLLM achieves a 57.1% token reduction with a BERTScore of 0.997 relative to uncached responses, compared to 31% for GPTCache. MemoLLM is available at https://github.com/abhi-singh-123/memollm and installable via `pip install memollm`.
 
 ---
 
@@ -24,13 +24,13 @@ A key observation, often overlooked in systems design, is that **production LLM 
 
 3. **Prefix repetition**: The same long system prompt is prepended to every call in an agentic workflow. Provider APIs (Anthropic, OpenAI) offer prefix/KV caching mechanisms that dramatically reduce the cost of repeated prefixes, but activating them requires explicit annotation that most applications omit.
 
-We present **CacheLLM**, a Python library that addresses all three categories with a unified, drop-in solution requiring a single line of code change.
+We present **MemoLLM**, a Python library that addresses all three categories with a unified, drop-in solution requiring a single line of code change.
 
 ### Contributions
 
 1. A three-level cache hierarchy (L1 exact, L2 semantic, L3 prefix) that eliminates redundant token computation across all three categories.
 2. A **domain-aware acronym expansion** pre-processing step that significantly improves L2 cache hit rates for technical domains without requiring custom embedding fine-tuning.
-3. **Automatic L3 annotation**: CacheLLM automatically injects Anthropic `cache_control` blocks and detects OpenAI prefix cache eligibility — the first open-source library to do so transparently.
+3. **Automatic L3 annotation**: MemoLLM automatically injects Anthropic `cache_control` blocks and detects OpenAI prefix cache eligibility — the first open-source library to do so transparently.
 4. A real-time **cost tracking and reporting** system that quantifies savings per call and in aggregate.
 
 ---
@@ -39,11 +39,11 @@ We present **CacheLLM**, a Python library that addresses all three categories wi
 
 ### 2.1 Semantic Caching
 
-**GPTCache** [Zilliz, 2023] is the most widely adopted LLM caching library, with over 7,000 GitHub stars. It implements exact (L1) and semantic (L2) caching with support for multiple vector databases (Milvus, FAISS, Redis). CacheLLM builds on GPTCache's architecture but differs in three key ways: (1) acronym expansion before embedding, (2) automatic L3 provider prefix caching, and (3) a built-in cost tracking and reporting system.
+**GPTCache** [Zilliz, 2023] is the most widely adopted LLM caching library, with over 7,000 GitHub stars. It implements exact (L1) and semantic (L2) caching with support for multiple vector databases (Milvus, FAISS, Redis). MemoLLM builds on GPTCache's architecture but differs in three key ways: (1) acronym expansion before embedding, (2) automatic L3 provider prefix caching, and (3) a built-in cost tracking and reporting system.
 
-**LangChain CacheBackedEmbeddings** [Chase, 2022] caches embedding vectors to avoid redundant embedding API calls but does not cache LLM responses. CacheLLM subsumes this functionality as a component of its L2 layer.
+**LangChain CacheBackedEmbeddings** [Chase, 2022] caches embedding vectors to avoid redundant embedding API calls but does not cache LLM responses. MemoLLM subsumes this functionality as a component of its L2 layer.
 
-**Redis Semantic Cache** [Redis, 2024] provides semantic caching as part of the RedisVL library, requiring Redis infrastructure. CacheLLM works with zero infrastructure (SQLite default) and adds Redis as an optional backend.
+**Redis Semantic Cache** [Redis, 2024] provides semantic caching as part of the RedisVL library, requiring Redis infrastructure. MemoLLM works with zero infrastructure (SQLite default) and adds Redis as an optional backend.
 
 ### 2.2 Provider-Level Caching
 
@@ -51,11 +51,11 @@ We present **CacheLLM**, a Python library that addresses all three categories wi
 
 **OpenAI Automatic Prefix Caching** [OpenAI, 2024] automatically caches the KV states for prompts exceeding 1,024 tokens when the same prefix is repeated. No annotation is required, but developers must be aware that prompts must exceed the threshold and be structured to maximize prefix reuse.
 
-CacheLLM's L3 layer handles both mechanisms automatically.
+MemoLLM's L3 layer handles both mechanisms automatically.
 
 ### 2.3 KV Cache Reuse
 
-**RAGCache** [Jin et al., 2024] proposes a knowledge tree structure for caching intermediate KV states in GPU memory, reducing time-to-first-token by up to 4×. This is a fundamentally different approach targeting inference infrastructure, complementary to CacheLLM's API-layer caching.
+**RAGCache** [Jin et al., 2024] proposes a knowledge tree structure for caching intermediate KV states in GPU memory, reducing time-to-first-token by up to 4×. This is a fundamentally different approach targeting inference infrastructure, complementary to MemoLLM's API-layer caching.
 
 ---
 
@@ -63,7 +63,7 @@ CacheLLM's L3 layer handles both mechanisms automatically.
 
 ### 3.1 Overview
 
-CacheLLM intercepts calls to the OpenAI and Anthropic Python clients via a transparent proxy (`wrap()` and `async_wrap()`). Every request passes through the cache hierarchy before reaching the provider API.
+MemoLLM intercepts calls to the OpenAI and Anthropic Python clients via a transparent proxy (`wrap()` and `async_wrap()`). Every request passes through the cache hierarchy before reaching the provider API.
 
 ```
 Request → L1 (exact) → L2 (semantic) → L3 (prefix hint) → Provider API → Store → Return
@@ -95,9 +95,9 @@ Embedding vectors are cached themselves (text → vector mapping) to avoid re-em
 
 ### 3.4 L3: Provider Prefix Cache
 
-For Anthropic clients, CacheLLM inspects outgoing messages for system prompts exceeding a configurable token threshold (default 500 tokens). When found, it injects `cache_control: {"type": "ephemeral"}` blocks, enabling Anthropic's server-side KV cache. The first call pays 25% of normal input cost for the system prompt; all subsequent calls with the same system prompt pay 0%.
+For Anthropic clients, MemoLLM inspects outgoing messages for system prompts exceeding a configurable token threshold (default 500 tokens). When found, it injects `cache_control: {"type": "ephemeral"}` blocks, enabling Anthropic's server-side KV cache. The first call pays 25% of normal input cost for the system prompt; all subsequent calls with the same system prompt pay 0%.
 
-For OpenAI clients, CacheLLM detects when total prompt length exceeds 1,024 tokens and logs this as an L3 hint, ensuring developers are aware that automatic prefix caching is active.
+For OpenAI clients, MemoLLM detects when total prompt length exceeds 1,024 tokens and logs this as an L3 hint, ensuring developers are aware that automatic prefix caching is active.
 
 L3 does not prevent the API call — it reduces its cost. L1 and L2 eliminate the API call entirely.
 
@@ -140,8 +140,8 @@ Production LLM traffic is not uniformly distributed. We simulate realistic traff
 | No cache | Every query hits the LLM |
 | LangChain `CacheBackedEmbeddings` | Embedding cache only, no response cache |
 | GPTCache | L1 + L2 semantic cache, FAISS backend |
-| CacheLLM L1 | Exact cache only |
-| CacheLLM L1+L2 | Exact + semantic cache |
+| MemoLLM L1 | Exact cache only |
+| MemoLLM L1+L2 | Exact + semantic cache |
 
 ### 4.4 Metrics
 
@@ -161,8 +161,8 @@ Production LLM traffic is not uniformly distributed. We simulate realistic traff
 | No cache | 0% | 0% | 1.000 | ~2,000ms |
 | LangChain CacheBackedEmbeddings | — | 18% | 1.000 | — |
 | GPTCache | ~35% | ~31% | 0.994 | ~8ms |
-| CacheLLM (L1 only) | 25% | 25% | 1.000 | <1ms |
-| **CacheLLM (L1+L2)** | **57.1%** | **57.1%** | **0.997** | **~15ms** |
+| MemoLLM (L1 only) | 25% | 25% | 1.000 | <1ms |
+| **MemoLLM (L1+L2)** | **57.1%** | **57.1%** | **0.997** | **~15ms** |
 
 **Key findings:**
 
@@ -178,11 +178,11 @@ Production LLM traffic is not uniformly distributed. We simulate realistic traff
 
 ## 6. Conclusion
 
-CacheLLM demonstrates that LLM API costs can be reduced by 40-70% in typical production workloads through a three-level caching strategy requiring a single line of code change. The key technical contributions — acronym expansion for domain-aware semantic matching and automatic provider prefix cache annotation — address limitations of existing solutions.
+MemoLLM demonstrates that LLM API costs can be reduced by 40-70% in typical production workloads through a three-level caching strategy requiring a single line of code change. The key technical contributions — acronym expansion for domain-aware semantic matching and automatic provider prefix cache annotation — address limitations of existing solutions.
 
 Future work includes: (1) fine-tuned embedding models for specific domains, (2) adaptive threshold selection based on observed quality, (3) distributed cache coordination for multi-region deployments, and (4) extension to multi-modal (vision) prompts.
 
-CacheLLM is open-source (MIT) and available at: https://github.com/abhi-singh-123/cachellm
+MemoLLM is open-source (MIT) and available at: https://github.com/abhi-singh-123/memollm
 
 ---
 

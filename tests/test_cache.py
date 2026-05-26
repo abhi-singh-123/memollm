@@ -3,8 +3,8 @@ import numpy as np
 import pytest
 from unittest.mock import MagicMock, patch
 
-from cachellm.config import CacheConfig
-from cachellm.cache import CacheHierarchy, CacheResult, CacheMiss
+from memollm.config import CacheConfig
+from memollm.cache import CacheHierarchy, CacheResult, CacheMiss
 
 
 def _make_hierarchy(l2=True, l3=True, threshold=0.95):
@@ -16,7 +16,7 @@ def _make_hierarchy(l2=True, l3=True, threshold=0.95):
     )
     h = CacheHierarchy.__new__(CacheHierarchy)
     h._config = config
-    from cachellm.backends.memory import MemoryBackend
+    from memollm.backends.memory import MemoryBackend
     h._backend = MemoryBackend()
     h._embedder = None
     return h
